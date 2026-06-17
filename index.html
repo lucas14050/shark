@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Encanto Natural | Tecnologia e Natureza</title>
+
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <h2>🌿 Encanto Natural</h2>
+
+        <ul>
+            <li><a href="#inicio">Início</a></li>
+            <li><a href="#ecoplant">EcoPlant</a></li>
+            <li><a href="#sobre">Sobre</a></li>
+            <li><a href="#investidores">Investidores</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section class="hero" id="inicio">
+
+    <div class="hero-content">
+
+        <h1>Tecnologia e natureza cultivando o futuro.</h1>
+
+        <p>
+            Conheça o EcoPlant, o vaso inteligente que cuida das suas plantas para você.
+        </p>
+
+        <div class="buttons">
+            <button onclick="document.getElementById('ecoplant').scrollIntoView()">
+                Conheça o EcoPlant
+            </button>
+
+            <button class="secondary" onclick="abrirCompra()">
+                Comprar Agora
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="sobre" id="sobre">
+
+    <div class="texto">
+        <h2>Sobre a Encanto Natural</h2>
+
+        <p>
+            A Encanto Natural nasceu da paixão por flores, plantas e inovação.
+            Nossa missão é aproximar as pessoas da natureza através da tecnologia.
+        </p>
+    </div>
+
+    <img src="https://www.pontalfm.com.br/wp-content/uploads/2026/02/plantas-sombra.jpg" alt="cafeteria">
+
+</section>
+
+<section class="ecoplant" id="ecoplant">
+
+    <div class="info">
+
+        <h2>EcoPlant</h2>
+
+        <p>
+            O vaso inteligente que monitora sua planta em tempo real.
+        </p>
+
+        <ul>
+            <li>🌱 Sensor de Umidade</li>
+            <li>☀️ Sensor de Luminosidade</li>
+            <li>🌡️ Sensor de Temperatura</li>
+            <li>📱 Aplicativo Integrado</li>
+        </ul>
+
+        <h3>R$ 89,90</h3>
+
+        <button class="comprar-btn" onclick="abrirCompra()">
+            Comprar EcoPlant
+        </button>
+
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735" alt="EcoPlant">
+
+</section>
+
+<section class="investidores" id="investidores">
+
+    <h2>Área para Investidores</h2>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Mercado em Crescimento</h3>
+            <p>+25% ao ano no setor de jardinagem inteligente.</p>
+        </div>
+
+        <div class="card">
+            <h3>Tecnologia Própria</h3>
+            <p>Monitoramento inteligente com sensores exclusivos.</p>
+        </div>
+
+        <div class="card">
+            <h3>Escalabilidade</h3>
+            <p>Modelo preparado para franquias nacionais.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+
+    <h3>Encanto Natural</h3>
+
+    <p>
+        Onde a tecnologia faz a natureza florescer 🌿✨
+    </p>
+
+</footer>
+
+<div id="modalCompra" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="fecharCompra()">&times;</span>
+
+        <h2>🛒 Comprar EcoPlant</h2>
+
+        <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735">
+
+        <h3>EcoPlant</h3>
+
+        <p>Preço Unitário: <strong>R$ 89,90</strong></p>
+
+        <input type="number" id="quantidade" value="1" min="1" onchange="atualizarTotal()">
+
+        <h3 id="total">Total: R$ 89,90</h3>
+
+        <input type="text" id="nome" placeholder="Nome Completo">
+        <input type="email" id="email" placeholder="E-mail">
+        <input type="text" id="endereco" placeholder="Endereço">
+
+        <select id="pagamento">
+            <option>PIX</option>
+            <option>Cartão de Crédito</option>
+            <option>Boleto</option>
+        </select>
+
+        <button onclick="finalizarCompra()">
+            Finalizar Pedido
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+const preco = 89.90;
+
+function abrirCompra(){
+document.getElementById("modalCompra").style.display="flex";
+atualizarTotal();
+}
+
+function fecharCompra(){
+document.getElementById("modalCompra").style.display="none";
+}
+
+function atualizarTotal(){
+
+let qtd=document.getElementById("quantidade").value;
+
+let total=preco*qtd;
+
+document.getElementById("total").innerHTML=
+"Total: R$ "+total.toFixed(2).replace(".",",");
+}
+
+function finalizarCompra(){
+
+let nome=document.getElementById("nome").value;
+
+if(nome==""){
+alert("Preencha os dados.");
+return;
+}
+
+alert("✅ Pedido realizado com sucesso!");
+
+fecharCompra();
+}
+
+</script>
+
+</body>
+</html>
